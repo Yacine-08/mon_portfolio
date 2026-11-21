@@ -1,0 +1,46 @@
+<header class="nav-wrap">
+  <nav class="nav" [class.scrolled]="scrolled()">
+    <a href="#home" class="brand">
+      <span class="brand__logo">YM</span>
+      <span class="brand__txt">
+        <strong>Yacine MBAYE</strong>
+        <small>Data · Cloud</small>
+      </span>
+    </a>
+
+    <ul class="links">
+      @for (id of ids; track id; let i = $index) {
+        <li>
+          <a [href]="'#' + id" [class.active]="active() === id">{{ i18n.t().nav[i] }}</a>
+        </li>
+      }
+    </ul>
+
+    <div class="actions">
+      <div class="lang">
+        <span class="lang__thumb" [class.right]="i18n.lang() === 'en'"></span>
+        <button type="button" [class.on]="i18n.lang() === 'fr'" (click)="i18n.set('fr')">FR</button>
+        <button type="button" [class.on]="i18n.lang() === 'en'" (click)="i18n.set('en')">EN</button>
+      </div>
+
+      <a class="cv" href="cv/CV-Yacine-MBAYE.pdf" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3" />
+        </svg>
+        CV
+      </a>
+
+      <button type="button" class="burger" [class.open]="open()" (click)="open.set(!open())" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  @if (open()) {
+    <div class="mobile">
+      @for (id of ids; track id; let i = $index) {
+        <a [href]="'#' + id" [class.active]="active() === id" (click)="open.set(false)">{{ i18n.t().nav[i] }}</a>
+      }
+    </div>
+  }
+</header>

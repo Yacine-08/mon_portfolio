@@ -1,0 +1,244 @@
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: 70px 24px;
+}
+
+.left { max-width: 520px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: var(--lav);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--primary-dark);
+
+  i { width: 9px; height: 9px; border-radius: 50%; background: var(--primary); animation: pulse 2s infinite; }
+}
+
+h2 {
+  margin: 12px 0 28px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(34px, 3.6vw, 46px);
+  line-height: 1.15;
+  color: var(--ink);
+
+  ::ng-deep em { color: var(--primary); font-weight: 600; }
+}
+
+p {
+  margin-bottom: 18px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #3a3652;
+  max-width: 440px;
+
+  ::ng-deep strong { color: var(--ink); font-weight: 700; }
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.chip {
+  padding: 11px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: default;
+
+  &.dark { background: var(--primary-dark); color: #fff; border-color: transparent; }
+  &:hover { box-shadow: 0 8px 18px rgba(74, 45, 138, 0.18); }
+}
+
+/* ---------- Visuel : cercles ---------- */
+.visual {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 620px;
+  margin-left: auto;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #fff;
+  box-shadow: var(--shadow);
+  animation: float 7s ease-in-out infinite;
+}
+
+.line {
+  fill: none;
+  stroke: var(--primary-soft);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+}
+.visual.in .line { animation: draw 2.2s 0.6s ease forwards; }
+
+/* 1 : TouchTrack */
+.o1 {
+  width: 320px; height: 320px;
+  left: 20px; top: 0;
+  background: #2a1f4f;
+  animation-delay: 0s;
+
+  .tt-bar {
+    padding: 52px 0 10px 56px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .tt-body { background: #f1ecfc; padding: 12px 22px 0; height: 190px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    div { background: var(--lav); border-radius: 8px; padding: 8px 10px; }
+    small { display: block; font-size: 7px; letter-spacing: 0.06em; color: var(--muted); }
+    b { font-size: 20px; color: var(--primary-dark); }
+    b.p { color: var(--primary-soft); }
+    b.r { color: #d4577f; }
+  }
+  .tt-chart {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fff;
+    border-radius: 10px;
+    span { font-size: 9px; font-weight: 700; color: var(--ink); }
+    svg { width: 100%; height: 70px; margin-top: 6px; }
+  }
+}
+
+/* 2 : Pipeline */
+.o2 {
+  width: 250px; height: 250px;
+  right: 0; top: 150px;
+  background: #ece6fc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 36px;
+  animation-delay: -2s;
+
+  .pl-title { margin: 0 0 12px; font-size: 9px; font-weight: 700; color: var(--primary-dark); letter-spacing: 0.04em; max-width: none; }
+  .pl { display: flex; flex-direction: column; align-items: center; }
+  .box {
+    width: 120px;
+    padding: 7px 0;
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 0.06em;
+    border-radius: 6px;
+    color: var(--primary-dark);
+  }
+  .b1 { background: #ddd2fb; }
+  .b2 { background: #d4c7fa; }
+  .b3 { background: #c4b0f4; }
+  .b4 { background: var(--primary-dark); color: #fff; }
+  i { width: 2px; height: 14px; background: #a994e6; }
+}
+
+/* 3 : Analytics */
+.o3 {
+  width: 280px; height: 280px;
+  left: 0; top: 280px;
+  background: #251c47;
+  padding: 58px 36px 0 40px;
+  animation-delay: -4s;
+
+  .an-title { margin: 0; font-size: 10px; font-weight: 700; color: #fff; letter-spacing: 0.05em; max-width: none; }
+  .an-sub { margin: 4px 0 12px; font-size: 8px; color: #a99dd0; }
+  .an-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    div { background: #38296a; border-radius: 8px; padding: 7px 8px; }
+    small { display: block; font-size: 6.5px; color: #b6a9e0; letter-spacing: 0.05em; }
+    b { font-size: 16px; color: #fff; }
+  }
+  svg { width: 100%; height: 80px; margin-top: 12px; }
+  .line { stroke: #9d7bf0; }
+}
+
+/* 4 : Mobile */
+.o4 {
+  width: 190px; height: 190px;
+  right: 50px; top: 420px;
+  background: #e8e0fa;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  animation-delay: -1s;
+
+  .phone {
+    width: 82px; height: 130px;
+    padding: 6px 5px 0;
+    background: var(--primary-dark);
+    border-radius: 16px 16px 0 0;
+  }
+  .notch { display: block; width: 26px; height: 3px; margin: 0 auto 5px; background: #6b5aa8; border-radius: 3px; }
+  .screen {
+    height: 100%;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    background: #fff;
+    border-radius: 10px 10px 0 0;
+  }
+  .check {
+    display: grid; place-items: center;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--lav);
+    color: var(--primary);
+    animation: pulse 2.4s infinite;
+  }
+  .l1 { width: 46px; height: 4px; background: #d9d0f3; border-radius: 3px; }
+  .l2 { width: 34px; height: 4px; background: #e8e2f8; border-radius: 3px; }
+  .btn {
+    margin-top: 4px;
+    padding: 5px 10px;
+    font-size: 6px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary-soft);
+    border-radius: 5px;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(106, 63, 189, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(106, 63, 189, 0); }
+}
+
+@media (max-width: 960px) {
+  .about { grid-template-columns: 1fr; padding: 40px 24px; }
+  .left { max-width: none; }
+  .visual {
+    margin: 0 auto;
+    transform: scale(0.72);
+    transform-origin: top center;
+    height: 460px;
+  }
+}

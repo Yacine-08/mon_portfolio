@@ -1,0 +1,77 @@
+<section id="about" class="about container">
+  <div class="left">
+    <span class="badge" reveal><i></i>{{ i18n.t().about.badge }}</span>
+
+    <h2 reveal [revealDelay]="100" [innerHTML]="i18n.t().about.title"></h2>
+
+    <p reveal [revealDelay]="200" [innerHTML]="i18n.t().about.p1"></p>
+    <p reveal [revealDelay]="250" [innerHTML]="i18n.t().about.p2"></p>
+    <p reveal [revealDelay]="300" [innerHTML]="i18n.t().about.p3"></p>
+
+    <div class="chips">
+      @for (t of i18n.t().about.traits; track $index) {
+        <span class="chip" [class.dark]="darkTraits.includes($index)" reveal [revealDelay]="350 + $index * 80">{{ t }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="visual" reveal [revealDelay]="200">
+    <!-- Cercle 1 : TouchTrack -->
+    <div class="orb o1">
+      <div class="tt-bar">TOUCHTRACK</div>
+      <div class="tt-body">
+        <div class="stats">
+          <div><small>JOBS</small><b>128</b></div>
+          <div><small>ALERTES</small><b class="p">07</b></div>
+          <div><small>INCIDENTS</small><b class="r">02</b></div>
+        </div>
+        <div class="tt-chart">
+          <span>Activité des traitements</span>
+          <svg viewBox="0 0 200 70" preserveAspectRatio="none">
+            <polyline class="line" points="0,58 20,44 40,50 60,30 80,38 100,16 120,28 140,22 160,8 180,18 200,10" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cercle 2 : Pipeline GCP -->
+    <div class="orb o2">
+      <p class="pl-title">PIPELINE DATA · GCP</p>
+      <div class="pl">
+        <span class="box b1">SOURCE</span><i></i>
+        <span class="box b2">INGESTION</span><i></i>
+        <span class="box b3">BIGQUERY</span><i></i>
+        <span class="box b4">DASHBOARD</span>
+      </div>
+    </div>
+
+    <!-- Cercle 3 : Analytics -->
+    <div class="orb o3">
+      <p class="an-title">ANALYTICS OVERVIEW</p>
+      <p class="an-sub">Performance & tendances</p>
+      <div class="an-stats">
+        <div><small>VOLUME</small><b>84K</b></div>
+        <div><small>QUALITÉ</small><b>98%</b></div>
+        <div><small>LATENCE</small><b>1.2s</b></div>
+      </div>
+      <svg viewBox="0 0 200 80" preserveAspectRatio="none">
+        <polyline class="line" points="0,70 25,52 45,60 70,36 95,48 120,26 145,34 170,18 200,8" />
+      </svg>
+    </div>
+
+    <!-- Cercle 4 : Mobile -->
+    <div class="orb o4">
+      <div class="phone">
+        <span class="notch"></span>
+        <div class="screen">
+          <div class="check">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>
+          </div>
+          <span class="l1"></span>
+          <span class="l2"></span>
+          <span class="btn">CONTINUER</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
