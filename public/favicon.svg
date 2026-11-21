@@ -1,0 +1,22 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect
+    x="3"
+    y="3"
+    width="58"
+    height="58"
+    rx="12"
+    fill="#ffffff"
+    stroke="#7041CC"
+    stroke-width="2.5"
+  />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="22"
+    font-weight="600"
+    fill="#382568"
+  >YM</text>
+</svg>
