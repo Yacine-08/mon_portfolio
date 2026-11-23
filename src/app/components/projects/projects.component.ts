@@ -47,6 +47,7 @@ export class ProjectsComponent implements AfterViewInit, OnDestroy {
 
   private timer: ReturnType<typeof setInterval> | null = null;
   private io?: IntersectionObserver;
+  private listObserver?: ResizeObserver;
   private reduced = false;
   private opener: HTMLElement | null = null;
   private prevOverflow = '';
@@ -66,6 +67,10 @@ export class ProjectsComponent implements AfterViewInit, OnDestroy {
           if (e.isIntersecting) {
             this.inView.set(true);
             this.start();
+            requestAnimationFrame(() => {
+              const list = this.host.nativeElement.querySelector<HTMLElement>('.list');
+              if (list) this.syncPreviewHeight(list);
+            });
           } else {
             this.stop();
           }
@@ -73,12 +78,28 @@ export class ProjectsComponent implements AfterViewInit, OnDestroy {
       { threshold: 0.25 }
     );
     this.io.observe(this.host.nativeElement);
+
+    const list = this.host.nativeElement.querySelector<HTMLElement>('.list');
+    if (list && typeof ResizeObserver !== 'undefined') {
+      this.listObserver = new ResizeObserver(() => this.syncPreviewHeight(list));
+      this.listObserver.observe(list);
+    }
+    if (list) this.syncPreviewHeight(list);
   }
 
   ngOnDestroy() {
     this.stop();
     this.io?.disconnect();
+    this.listObserver?.disconnect();
     if (this.openIdx() !== null) document.body.style.overflow = this.prevOverflow;
+  }
+
+  private syncPreviewHeight(list: HTMLElement) {
+    if (window.innerWidth <= 920) {
+      this.host.nativeElement.style.removeProperty('--project-list-height');
+      return;
+    }
+    this.host.nativeElement.style.setProperty('--project-list-height', `${list.getBoundingClientRect().height}px`);
   }
 
   /** Aperçu au survol / focus (stoppe l'auto-play) */

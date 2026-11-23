@@ -1,0 +1,95 @@
+<section class="sec" id="path" [class.in]="inView()">
+  <span class="pill" style="--i:0"><i></i>{{ t().badge }}</span>
+  <h2 class="serif" style="--i:1">{{ t().title1 }}<em>{{ t().title2 }}</em></h2>
+  <p class="intro" style="--i:2">{{ t().intro }}</p>
+
+  <div class="cols">
+    <!-- Formation -->
+    <div>
+      <div class="ch"><h3>{{ t().education }}</h3><i></i></div>
+
+      <div class="path">
+        <article class="step now">
+          <span class="node"><b></b></span>
+          <span class="rail"><i></i></span>
+          <div class="card edu">
+            <svg class="wave" viewBox="0 0 84 84" aria-hidden="true">
+              <circle cx="10" cy="74" r="5" />
+              <path style="--w:0" d="M10 52a22 22 0 0 1 22 22" />
+              <path style="--w:1" d="M10 32a42 42 0 0 1 42 42" />
+              <path style="--w:2" d="M10 12a62 62 0 0 1 62 62" />
+            </svg>
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9.5 9.5-5 9.5 5-9.5 5z" /><path d="M6.5 12v4.5c0 1.3 2.5 2.5 5.5 2.5s5.5-1.2 5.5-2.5V12M21.5 9.5v6" /></svg>
+            </span>
+            <h4>{{ t().ept.title }}</h4>
+            <p class="s">{{ t().ept.sub }}</p>
+            <span class="st"><i></i>{{ t().ept.status }}</span>
+          </div>
+        </article>
+
+        <article class="step done">
+          <span class="node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          </span>
+          <div class="card bac">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M12 7c-2-2-5-2.5-8-2v13c3-.5 6 0 8 2 2-2 5-2.5 8-2V5c-3-.5-6 0-8 2z" /></svg>
+            </span>
+            <h4>{{ t().bac.title }}</h4>
+            <p class="s">{{ t().bac.sub }}</p>
+            <span class="st">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>
+              {{ t().bac.status }}
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Distinctions -->
+    <div>
+      <div class="ch"><h3>{{ t().awards }}</h3><i></i></div>
+
+      <div class="case" [class.in]="caseIn()">
+        <div class="bar"></div>
+        <div class="medals">
+          @for (m of medals(); track m.id; let i = $index) {
+            <div class="m" [style.--k]="i">
+              <div class="swing">
+                <div class="tilt">
+                  <svg viewBox="0 0 120 170" aria-hidden="true">
+                    <defs>
+                      <linearGradient [attr.id]="'g-' + m.id" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" [attr.stop-color]="m.c[0]" />
+                        <stop offset=".55" [attr.stop-color]="m.c[1]" />
+                        <stop offset="1" [attr.stop-color]="m.c[2]" />
+                      </linearGradient>
+                      <clipPath [attr.id]="'c-' + m.id"><circle cx="60" cy="124" r="38" /></clipPath>
+                    </defs>
+                    <path d="M30 0H50L67 82H47Z" [attr.fill]="m.r[0]" />
+                    <path d="M90 0H70L53 82H73Z" [attr.fill]="m.r[1]" />
+                    <rect x="50" y="76" width="20" height="12" rx="4" [attr.fill]="m.clasp" />
+                    <circle cx="60" cy="124" r="40" [attr.fill]="'url(#g-' + m.id + ')'" />
+                    <circle cx="60" cy="124" r="32" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.8" />
+                    @if (m.rank) {
+                      <text x="58" y="137" text-anchor="middle" font-family="Bodoni Moda,Georgia,serif" font-size="40" font-weight="500" [attr.fill]="m.ink">{{ m.rank }}<tspan dy="-15" font-size="17">{{ m.sup }}</tspan></text>
+                    } @else {
+                      <path transform="translate(18 84)" d="m42 24 4.9 10 11 1.6-8 7.7 1.9 10.9L42 49l-9.8 5.2 1.9-10.9-8-7.7 11-1.6z" fill="#fff" />
+                    }
+                    <g [attr.clip-path]="'url(#c-' + m.id + ')'">
+                      <rect class="shine" [style.--sd]="i + 's'" x="-40" y="84" width="16" height="84" fill="#fff" fill-opacity=".5" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <h4>{{ m.title }}</h4>
+              <p>{{ m.text }}</p>
+              <span class="tag">{{ m.tag }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,328 @@
+:host {
+  display: block;
+  --bg: #ffffff;
+  --soft: #ece6fc;
+  --card: #ffffff;
+  --ink: #1b1740;
+  --mut: #625e88;
+  --bd: rgba(47, 43, 69, 0.13);
+  --v: #6b46d6;
+  --v2: #4b2fb0;
+  --sh: rgba(91, 63, 181, 0.2);
+
+  color: var(--ink);
+  font: 17px/1.6 'Instrument Sans', system-ui, sans-serif;
+  background: var(--bg);
+}
+
+.serif { font-family: 'Bodoni Moda', Georgia, serif; }
+em { font-style: italic; color: var(--v); }
+
+.sec {
+  box-sizing: content-box;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--v2);
+  font-size: 0.88rem;
+  font-weight: 500;
+
+  i { width: 8px; height: 8px; border-radius: 50%; background: var(--v); }
+}
+
+h2 {
+  margin: 1rem 0 0.8rem;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+  line-height: 1.05;
+}
+
+.intro { margin: 0 0 clamp(2rem, 5vw, 3.5rem); color: var(--mut); max-width: 36rem; }
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.8rem, 4vw, 3.5rem);
+  align-items: stretch;
+
+  > div { display: flex; flex-direction: column; }
+}
+@media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+
+.ch {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+
+  h3 { margin: 0; font: 400 clamp(1.7rem, 3vw, 2.2rem) / 1.1 'Bodoni Moda', Georgia, serif; }
+  i { flex: 1; height: 1px; background: linear-gradient(90deg, var(--bd), transparent); transform-origin: left; }
+}
+
+/* ---------- Formation : un chemin qui monte du bac à l'école ---------- */
+.path {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-left: 3.2rem;
+  flex: 1;
+  align-content: start;
+}
+.step { position: relative; }
+
+.node {
+  position: absolute;
+  left: -3.2rem;
+  top: 1.6rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--v);
+  border: 3px solid var(--bg);
+
+  svg { width: 13px; height: 13px; color: #fff; }
+}
+.now .node {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--v) 24%, transparent);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid var(--v);
+    animation: ring 2.4s ease-out infinite;
+  }
+  b { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+}
+@keyframes ring { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(2); opacity: 0; } }
+
+.rail {
+  position: absolute;
+  left: calc(-3.2rem + 13px);
+  top: calc(1.6rem + 14px);
+  width: 2px;
+  height: calc(100% + 1.5rem);
+  background: var(--bd);
+
+  i {
+    position: absolute;
+    inset: 0;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    background: repeating-linear-gradient(to top, var(--v) 0 6px, transparent 6px 12px);
+    background-size: 2px 12px;
+    animation: flow 0.9s linear infinite;
+  }
+}
+@keyframes flow { to { background-position: 0 -12px; } }
+
+.card { position: relative; border-radius: 28px; padding: clamp(1.2rem, 2.6vw, 1.8rem); }
+.card h4 { margin: 0 0 0.35rem; font: 500 clamp(1.4rem, 2.4vw, 1.8rem) / 1.15 'Bodoni Moda', Georgia, serif; }
+.card .s { margin: 0; }
+
+.ic {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 1rem;
+  border-radius: 15px;
+  background: var(--soft);
+  color: var(--v);
+
+  svg { width: 28px; height: 28px; }
+}
+
+.st {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--v2);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  svg { width: 1.1em; height: 1.1em; }
+}
+
+.edu {
+  overflow: hidden;
+  color: #f0ebff;
+  background:
+    radial-gradient(520px 320px at 95% 0, rgba(122, 85, 230, 0.5), transparent 70%),
+    linear-gradient(150deg, #2e1f6b, #150e38);
+  box-shadow: 0 34px 70px var(--sh);
+
+  .ic { background: rgba(255, 255, 255, 0.12); color: #d9ccff; }
+  .s { color: #d9d0f7; }
+  .st { background: rgba(165, 139, 255, 0.22); color: #e3dbff; }
+  .st i { width: 8px; height: 8px; border-radius: 50%; background: #7cf0b5; animation: lv 1.6s ease-in-out infinite; }
+}
+@keyframes lv { 50% { opacity: 0.35; transform: scale(0.7); } }
+
+.bac {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  box-shadow: 0 18px 44px var(--sh);
+
+  .s { color: var(--mut); }
+}
+
+/* Ondes : la touche télécoms de la carte EPT */
+.wave {
+  position: absolute;
+  right: 1.3rem;
+  top: 1.3rem;
+  width: 84px;
+  height: 84px;
+  color: #cdbfff;
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.25;
+    animation: wv 2.8s ease-in-out infinite;
+    animation-delay: calc(var(--w) * 0.35s);
+  }
+  circle { fill: currentColor; }
+}
+@keyframes wv { 0%, 100% { opacity: 0.18; } 40% { opacity: 1; } }
+
+/* ---------- Distinctions : une vitrine, trois médailles suspendues ---------- */
+.case {
+  position: relative;
+  flex: 1;
+  padding: clamp(1.3rem, 2.6vw, 1.8rem) clamp(0.9rem, 2.2vw, 1.5rem) clamp(1.4rem, 3vw, 2rem);
+  border-radius: 32px;
+  border: 1px solid var(--bd);
+  background: linear-gradient(180deg, var(--soft), color-mix(in srgb, var(--soft) 30%, var(--bg)));
+}
+
+.bar {
+  position: relative;
+  height: 12px;
+  margin: 0 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(#9a86e8, #4b2fb0);
+  box-shadow: 0 8px 16px var(--sh);
+  transform-origin: left;
+
+  &::before, &::after { content: ''; position: absolute; top: -6px; width: 10px; height: 24px; border-radius: 5px; background: #3b2690; }
+  &::before { left: -5px; }
+  &::after { right: -5px; }
+}
+
+.medals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin-top: -3px; }
+
+.m {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  h4 { margin: 0.8rem 0 0.3rem; font: 500 1.18rem / 1.2 'Bodoni Moda', Georgia, serif; }
+  p { margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--mut); }
+}
+
+.swing { width: min(126px, 100%); transform-origin: 50% 0; }
+.tilt { transform-origin: 50% 0; transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.m:hover .tilt { transform: rotate(8deg); }
+.swing svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.tag {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  color: var(--v2);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.shine { animation: shn 5.5s ease-in-out infinite; animation-delay: var(--sd, 0s); }
+@keyframes shn {
+  0%, 62% { transform: translateX(0) skewX(-22deg); }
+  100% { transform: translateX(200px) skewX(-22deg); }
+}
+
+@media (max-width: 560px) {
+  .bar { display: none; }
+  .medals { grid-template-columns: 1fr; gap: 1.4rem; margin-top: 0; }
+  .m { flex-direction: row; text-align: left; gap: 1.1rem; h4 { margin-top: 0; } }
+  .swing { width: 84px; flex: none; }
+}
+
+/* ---------- Entrée : le chemin se trace, puis les médailles tombent ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes inL { from { opacity: 0; transform: translateX(-34px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes growX { from { transform: scaleX(0); } }
+@keyframes drop {
+  0% { opacity: 0; transform: translateY(-150px); }
+  55% { opacity: 1; transform: translateY(10px); }
+  75% { transform: translateY(-4px); }
+  100% { transform: none; }
+}
+@keyframes settle {
+  0% { transform: rotate(15deg); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-3.5deg); }
+  80% { transform: rotate(1.8deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+.sec:not(.in) {
+  .pill, h2, .intro, .ch, .step { visibility: hidden; }
+}
+.case:not(.in) {
+  .bar, .m { visibility: hidden; }
+}
+
+.sec.in {
+  .pill, h2, .intro { animation: rise 0.8s ease backwards; animation-delay: calc(var(--i, 0) * 0.12s); }
+  .ch { animation: rise 0.8s ease 0.35s backwards; }
+  .ch i { animation: growX 1.2s ease 0.8s backwards; }
+
+  .step.done { animation: inL 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s backwards; }
+  .step.done .node { animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.7s backwards; }
+  .rail i { transform: scaleY(1); transition: transform 1.3s cubic-bezier(0.4, 0.1, 0.3, 1) 0.95s; }
+  .step.now { animation: inL 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 1.75s backwards; }
+  .step.now .node { animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 2s backwards; }
+}
+
+.case.in {
+  .bar { animation: growX 0.9s cubic-bezier(0.4, 0.1, 0.3, 1) 0.5s backwards; }
+  .m { animation: drop 0.95s cubic-bezier(0.3, 1.2, 0.5, 1) backwards; animation-delay: calc(1.2s + var(--k) * 0.3s); }
+  .swing {
+    animation:
+      settle 2.6s ease-out calc(1.5s + var(--k) * 0.3s) backwards,
+      sway 6s ease-in-out calc(4.1s + var(--k) * 0.3s) infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01s !important; }
+  .rail i { transform: scaleY(1); }
+}

@@ -111,6 +111,9 @@ h2 {
 .preview {
   position: sticky;
   top: 110px;
+  height: var(--project-list-height, auto);
+  min-width: 0;
+  min-height: 0;
   display: grid;
   border-radius: 32px;
   color: #f0ebff;
@@ -120,11 +123,14 @@ h2 {
   box-shadow: 0 34px 70px var(--sh);
   overflow: hidden;
 }
-@media (max-width: 920px) { .preview { position: relative; top: auto; } }
+@media (max-width: 920px) { .preview { position: relative; top: auto; height: auto; } }
 
 .pv {
   grid-area: 1 / 1;
   padding: clamp(1.2rem, 3vw, 2rem);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
   opacity: 0;
   visibility: hidden;
   transform: translateY(14px) scale(0.985);
@@ -140,7 +146,16 @@ h2 {
 .top, .mtop { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #cdbfff; }
 .top .cat, .mtop .cat { padding: 0.1rem 0.7rem; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; }
 
-.art { display: block; width: 100%; height: auto; margin: 0.6rem 0 0.2rem; }
+.art {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 14vw, 210px);
+  margin: 0.6rem 0 0.2rem;
+}
+@media (max-width: 920px) {
+  .pv { overflow-y: visible; }
+  .art { height: auto; }
+}
 
 .pv h3 { margin: 0 0 0.35rem; font: 400 clamp(1.7rem, 3vw, 2.2rem) / 1.1 'Bodoni Moda', Georgia, serif; }
 .pitch { margin: 0 0 1rem; color: #d9d0f7; max-width: 30rem; }
