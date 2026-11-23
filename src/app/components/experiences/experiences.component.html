@@ -1,0 +1,63 @@
+<section class="sec" id="experience">
+  <span class="pill"><i></i>{{ header().badge }}</span>
+  <h2 class="serif">{{ header().title1 }}<em>{{ header().title2 }}</em></h2>
+  <p class="intro">{{ header().intro }}</p>
+
+  <div class="tl" [class.in]="tlIn()">
+    <div class="spine"></div>
+
+    @for (e of items(); track e.id; let i = $index) {
+      <article
+        class="xp"
+        [class.cur]="e.current"
+        [class.past]="!e.current"
+        [class.in]="cardIn()[i]"
+        [style.--d]="e.delay"
+      >
+        <span class="node"></span>
+
+        <div class="hd">
+          <span class="logo">InTouch</span>
+          <div class="co"><b>{{ e.company }}</b><span>{{ e.kind }}</span></div>
+          <div class="per">
+            <span class="d">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+              {{ e.period }}
+            </span>
+          </div>
+        </div>
+
+        @if (e.current) {
+          <span class="live"><i></i>{{ e.live }}</span>
+        }
+        <h3>{{ e.title1 }}<em>{{ e.title2 }}</em></h3>
+
+        <div class="body">
+          <div>
+            <p class="lab">{{ ui().project }}</p>
+            <div class="proj"><b>{{ e.project }}</b><p>{{ e.projectText }}</p></div>
+            <div class="tags">
+              @for (t of e.tags; track t; let k = $index) {
+                <span [style.--k]="k">{{ t }}</span>
+              }
+            </div>
+          </div>
+
+          <div>
+            <p class="lab">{{ ui().achievements }}</p>
+            <ul class="ms">
+              @for (m of e.missions; track $index) {
+                <li [style.--k]="$index">
+                  <span class="ck">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="m6 12.5 4 4 8-9" /></svg>
+                  </span>
+                  <span><strong>{{ m.verb }}</strong> {{ m.rest }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

@@ -26,16 +26,12 @@ export const HEADER = {
   fr: {
     badge: 'Mes projets',
     title1: 'Des idées, ',
-    title2: 'construites de bout en bout.',
-    intro:
-      'Cinq projets, du temps réel à l’IA médicale, de la mobilité au monitoring cloud. Passe d’un projet à l’autre, puis clique pour en découvrir les coulisses.',
+    title2: 'construites de bout en bout',
   },
   en: {
     badge: 'My projects',
     title1: 'Ideas, ',
-    title2: 'built end to end.',
-    intro:
-      'Five projects, from real time to medical AI, from mobility to cloud monitoring. Move from one project to the next, then click to see what goes on behind the scenes.',
+    title2: 'built end to end',
   },
 };
 

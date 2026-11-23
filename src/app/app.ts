@@ -3,11 +3,12 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
 import { ProjectsComponent } from './components/projects/projects.component';
+import { ExperiencesComponent } from './components/experiences/experiences.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NavbarComponent, HeroComponent, AboutComponent, ProjectsComponent],
+  imports: [NavbarComponent, HeroComponent, AboutComponent, ProjectsComponent, ExperiencesComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
