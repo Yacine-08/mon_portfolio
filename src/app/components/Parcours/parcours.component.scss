@@ -22,7 +22,7 @@ em { font-style: italic; color: var(--v); }
   box-sizing: content-box;
   max-width: 1160px;
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 2.5rem);
+  padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 6rem);
 }
 
 .pill {
@@ -53,7 +53,7 @@ h2 {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   gap: clamp(1.8rem, 4vw, 3.5rem);
-  align-items: stretch;
+  align-items: start;
 
   > div { display: flex; flex-direction: column; }
 }
@@ -73,9 +73,8 @@ h2 {
 .path {
   position: relative;
   display: grid;
-  gap: 1.5rem;
+  gap: 1rem;
   padding-left: 3.2rem;
-  flex: 1;
   align-content: start;
 }
 .step { position: relative; }
@@ -83,7 +82,7 @@ h2 {
 .node {
   position: absolute;
   left: -3.2rem;
-  top: 1.6rem;
+  top: 1.35rem;
   z-index: 2;
   display: grid;
   place-items: center;
@@ -113,9 +112,9 @@ h2 {
 .rail {
   position: absolute;
   left: calc(-3.2rem + 13px);
-  top: calc(1.6rem + 14px);
+  top: calc(1.35rem + 14px);
   width: 2px;
-  height: calc(100% + 1.5rem);
+  height: calc(100% + 1rem);
   background: var(--bd);
 
   i {
@@ -130,16 +129,16 @@ h2 {
 }
 @keyframes flow { to { background-position: 0 -12px; } }
 
-.card { position: relative; border-radius: 28px; padding: clamp(1.2rem, 2.6vw, 1.8rem); }
-.card h4 { margin: 0 0 0.35rem; font: 500 clamp(1.4rem, 2.4vw, 1.8rem) / 1.15 'Bodoni Moda', Georgia, serif; }
-.card .s { margin: 0; }
+.card { position: relative; border-radius: 28px; padding: clamp(0.9rem, 1.8vw, 1.15rem); }
+.card h4 { margin: 0 0 0.3rem; font: 500 clamp(1.25rem, 2.2vw, 1.6rem) / 1.15 'Bodoni Moda', Georgia, serif; }
+.card .s { margin: 0; line-height: 1.4; }
 
 .ic {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 1rem;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 0.65rem;
   border-radius: 15px;
   background: var(--soft);
   color: var(--v);
@@ -151,8 +150,8 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 1.1rem;
-  padding: 0.3rem 0.9rem;
+  margin-top: 0.7rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   background: var(--soft);
   color: var(--v2);
@@ -185,32 +184,9 @@ h2 {
   .s { color: var(--mut); }
 }
 
-/* Ondes : la touche télécoms de la carte EPT */
-.wave {
-  position: absolute;
-  right: 1.3rem;
-  top: 1.3rem;
-  width: 84px;
-  height: 84px;
-  color: #cdbfff;
-
-  path {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 3;
-    stroke-linecap: round;
-    opacity: 0.25;
-    animation: wv 2.8s ease-in-out infinite;
-    animation-delay: calc(var(--w) * 0.35s);
-  }
-  circle { fill: currentColor; }
-}
-@keyframes wv { 0%, 100% { opacity: 0.18; } 40% { opacity: 1; } }
-
 /* ---------- Distinctions : une vitrine, trois médailles suspendues ---------- */
 .case {
   position: relative;
-  flex: 1;
   padding: clamp(1.3rem, 2.6vw, 1.8rem) clamp(0.9rem, 2.2vw, 1.5rem) clamp(1.4rem, 3vw, 2rem);
   border-radius: 32px;
   border: 1px solid var(--bd);
