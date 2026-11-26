@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, computed, inject, signal } from '@angular/core';
 import { I18nService } from '../../core/i18n.service';
-import { EXPERIENCES, HEADER, UI } from './experiences.data';
+import { EXPERIENCES, UI, HEADER } from './experiences.data';
 
 @Component({
   selector: 'app-experiences',

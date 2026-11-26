@@ -35,89 +35,64 @@
       @for (p of items(); track p.id; let i = $index) {
         <article class="pv" [class.on]="current() === i">
           <div class="top">
-            <span>{{ pad(i + 1) }} / {{ pad(items().length) }}</span>
             <span class="cat">{{ p.category }}</span>
           </div>
 
           @switch (p.id) {
             @case ('waveguard') {
-              <svg class="art" viewBox="0 0 400 240" fill="none" aria-hidden="true">
-                <g stroke="#CDBFFF" stroke-opacity=".35" stroke-width="1.6"><path id="w1" d="M20 60C120 60 210 124 300 124" /><path id="w2" d="M20 124H300" /><path id="w3" d="M20 188C120 188 210 124 300 124" /></g>
-                <path d="M330 88l28 11v20c0 19-13 31-28 37-15-6-28-18-28-37V99z" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-width="2" stroke-linejoin="round" /><path d="m318 124 9 9 17-19" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-                <circle class="pulse" cx="330" cy="124" r="40" stroke="#A58BFF" stroke-width="1.5" />
-                <g fill="#fff">
-                  <circle r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#w1" /></animateMotion></circle>
-                  <circle r="3.5"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite"><mpath href="#w1" /></animateMotion></circle>
-                  <circle r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w2" /></animateMotion></circle>
-                  <circle r="3.5"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#w2" /></animateMotion></circle>
-                  <circle r="3.5"><animateMotion dur="3.6s" begin="-.8s" repeatCount="indefinite"><mpath href="#w3" /></animateMotion></circle>
-                </g>
-                <circle r="4.5" fill="#FFC857"><animateMotion dur="3.6s" begin="-2.4s" repeatCount="indefinite"><mpath href="#w3" /></animateMotion></circle>
-                <g class="blink"><rect x="276" y="52" width="58" height="22" rx="11" fill="#FFC857" fill-opacity=".16" stroke="#FFC857" stroke-opacity=".7" /><text x="305" y="67.5" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="12" fill="#FFC857">{{ p.art[0] }}</text></g>
-              </svg>
+              <img
+                class="art waveguard-shot"
+                src="assets/projects/waveguard-grafana.png"
+                alt="Alerte Grafana du projet WaveGuard"
+              />
             }
 
             @case ('fastmove') {
-              <svg class="art" viewBox="0 0 400 240" fill="none" aria-hidden="true">
-                <g stroke="#fff" stroke-opacity=".1" stroke-width="1.4"><path d="M20 50H380M20 100H380M20 150H380M20 200H380M60 20V220M140 20V220M220 20V220M300 20V220M380 20V220" /></g>
-                <path id="rt" class="dr" pathLength="1" stroke="#CDBFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M60 200H140V150H220V100H300V50" />
-                <circle cx="60" cy="200" r="6" fill="#fff" /><g class="nd" style="--i:6"><circle cx="300" cy="50" r="11" fill="#8B6CF0" /><circle cx="300" cy="50" r="4" fill="#fff" /></g>
-                <circle r="5" fill="#fff"><animateMotion dur="4s" begin="1s" repeatCount="indefinite"><mpath href="#rt" /></animateMotion></circle>
-                <circle class="pulse" cx="300" cy="50" r="30" stroke="#A58BFF" stroke-width="1.5" />
-              </svg>
+              <img
+                class="art project-shot fastmove-shot"
+                src="assets/projects/fastmove-stadium-map.jpg"
+                alt="Stade et itinéraire suggéré dans l'application Fast Move"
+              />
             }
 
             @case ('mediconnect') {
-              <svg class="art" viewBox="0 0 400 240" fill="none" aria-hidden="true">
-                <g stroke="#CDBFFF" stroke-opacity=".45" stroke-width="1.6"><path d="M200 100 92 50M200 100 308 50M200 100 344 120M200 100 56 120M200 100 200 172" /></g>
-                <polygon points="200,72 224,86 224,114 200,128 176,114 176,86" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="2" />
-                <g fill="#2E1F6B" stroke="#fff" stroke-width="2">
-                  <circle class="sat" style="--i:0" cx="92" cy="50" r="13" /><circle class="sat" style="--i:1" cx="308" cy="50" r="13" /><circle class="sat" style="--i:2" cx="344" cy="120" r="13" /><circle class="sat" style="--i:3" cx="56" cy="120" r="13" /><circle class="sat" style="--i:4" cx="200" cy="172" r="13" />
-                </g>
-                <g font-family="Instrument Sans,sans-serif" font-size="12" fill="#E3DBFF" text-anchor="middle">
-                  <text x="92" y="82">{{ p.art[0] }}</text><text x="308" y="82">{{ p.art[1] }}</text><text x="344" y="152">{{ p.art[2] }}</text><text x="56" y="152">{{ p.art[3] }}</text><text x="200" y="204">{{ p.art[4] }}</text><text x="200" y="104" fill="#fff" font-weight="600">{{ p.art[5] }}</text>
-                </g>
-                <path class="ecg" pathLength="1" stroke="#A58BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 226h130l10-18 14 36 12-28 8 10h206" />
-              </svg>
+              <img
+                class="art project-shot mediconnect-shot"
+                src="assets/projects/mediconnect-ecg.jpg"
+                alt="Analyse ECG assistée par IA dans MediConnect"
+              />
             }
 
             @case ('stenoses') {
-              <svg class="art" viewBox="0 0 400 240" fill="none" aria-hidden="true">
-                <path class="dr" pathLength="1" stroke="#CDBFFF" stroke-width="2.4" stroke-linecap="round" d="M200 226V140M200 140 140 92 108 40M140 92l26-56M200 140l66-46 36-50M266 94l-24-54" />
-                <g fill="#2E1F6B" stroke="#fff" stroke-width="2.2">
-                  <circle class="nd" style="--i:0" cx="140" cy="92" r="6" /><circle class="nd" style="--i:1" cx="266" cy="94" r="6" /><circle class="nd" style="--i:2" cx="108" cy="40" r="5" /><circle class="nd" style="--i:3" cx="166" cy="36" r="5" /><circle class="nd" style="--i:4" cx="302" cy="44" r="5" /><circle class="nd" style="--i:5" cx="242" cy="40" r="5" />
-                </g>
-                <circle cx="200" cy="140" r="9" fill="#fff" /><circle class="pulse" cx="200" cy="140" r="34" stroke="#A58BFF" stroke-width="1.6" />
-                <rect class="scan" x="0" y="10" width="2" height="220" fill="#A58BFF" opacity=".55" />
-              </svg>
+              <img
+                class="art project-shot stenoses-shot"
+                src="assets/projects/stenoses-detection.png"
+                alt="Pipeline de détection anatomique des sténoses coronaires"
+              />
             }
 
             @case ('touchtrack') {
-              <svg class="art" viewBox="0 0 400 240" fill="none" aria-hidden="true">
-                @for (t of tiles; track t.k) {
-                  <rect class="tile" [class.warn]="t.s === 'warn'" [class.crit]="t.s === 'crit'" [attr.x]="t.x" [attr.y]="t.y" width="36" height="24" rx="7" [style.--i]="t.k" />
-                }
-                <circle class="pulse" cx="315" cy="110" r="26" stroke="#FF7A93" stroke-width="1.5" />
-                <path class="dr" pathLength="1" stroke="#CDBFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M50 212L90 198L130 205L170 182L210 192L250 168L290 178L330 156L350 162" />
-                <circle class="nd" style="--i:6" cx="350" cy="162" r="4.5" fill="#fff" />
-              </svg>
+              <img
+                class="art project-shot touchtrack-shot"
+                src="assets/projects/touchtrack-dashboard.png"
+                alt="Tableau de bord TouchTrack"
+              />
             }
           }
 
-          <h3>{{ p.heading }}</h3>
-          <p class="pitch">{{ p.pitch }}</p>
-          <dl>
-            @for (d of p.details; track d.label) {
-              <div><dt>{{ d.label }}</dt><dd>{{ d.value }}</dd></div>
-            }
-          </dl>
-          <div class="tags">
-            @for (t of p.tags; track t) { <span>{{ t }}</span> }
+          <div class="pv-copy">
+            <h3>{{ p.heading }}</h3>
+            <p class="pitch">{{ p.pitch }}</p>
+            <div class="tags">
+              @for (tag of p.tags; track tag) {
+                <span>{{ tag }}</span>
+              }
+            </div>
+            <button type="button" class="more" (click)="open(i)">
+              {{ ui().more }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </button>
           </div>
-          <button type="button" class="more" (click)="open(i)">
-            {{ ui().more }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-          </button>
         </article>
       }
     </div>
@@ -137,7 +112,6 @@
       @for (p of activeList(); track p.id) {
         <header class="mh">
           <div class="mtop">
-            <span>{{ pad(p.idx + 1) }} / {{ pad(items().length) }}</span>
             <span class="cat">{{ p.category }}</span>
           </div>
           <h3 id="pm-title">{{ p.heading }}</h3>

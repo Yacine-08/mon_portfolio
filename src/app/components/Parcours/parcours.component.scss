@@ -51,6 +51,7 @@ h2 {
 .cols {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
   gap: clamp(1.8rem, 4vw, 3.5rem);
   align-items: stretch;
 

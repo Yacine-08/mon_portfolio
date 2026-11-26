@@ -25,7 +25,7 @@ export interface Project {
 export const HEADER = {
   fr: {
     badge: 'Mes projets',
-    title1: 'Des idées, ',
+    title1: 'Des idées ',
     title2: 'construites de bout en bout',
   },
   en: {
@@ -164,7 +164,7 @@ export const PROJECTS: Project[] = [
         { label: 'Résultat', value: 'Deux hackathons remportés : PAS Challenge et REPFIS.' },
         { label: 'Rôle', value: 'Tout le front-end et une partie du back-end, en équipe de quatre.' },
       ],
-      tags: ['517 arrêts', '59 lignes de bus', 'API propre'],
+      tags: ['Flutter', 'Spring Boot'],
       art: [],
       stats: [
         { value: '2', label: 'Hackathons remportés' },
@@ -201,7 +201,7 @@ export const PROJECTS: Project[] = [
         { label: 'Result', value: 'Two hackathons won: PAS Challenge and REPFIS.' },
         { label: 'Role', value: 'All of the front end and part of the back end, in a team of four.' },
       ],
-      tags: ['517 stops', '59 bus lines', 'Clean API'],
+      tags: ['Flutter', 'Spring Boot'],
       art: [],
       stats: [
         { value: '2', label: 'Hackathons won' },

@@ -56,7 +56,7 @@ export const EXPERIENCES: Experience[] = [
       period: 'Juillet 2026 – Novembre 2026',
       duration: '5 mois',
       live: 'Expérience actuelle',
-      title1: 'Stage – ',
+      title1: 'Stage ',
       title2: 'Data Engineering & Cloud',
       project: 'TouchTrack',
       projectText:
@@ -76,7 +76,7 @@ export const EXPERIENCES: Experience[] = [
       period: 'July 2026 – November 2026',
       duration: '5 months',
       live: 'Current experience',
-      title1: 'Internship – ',
+      title1: 'Internship ',
       title2: 'Data Engineering & Cloud',
       project: 'TouchTrack',
       projectText:
@@ -101,7 +101,7 @@ export const EXPERIENCES: Experience[] = [
       period: 'Juillet 2025 – Octobre 2025',
       duration: '4 mois',
       live: '',
-      title1: 'Stage – ',
+      title1: 'Stage ',
       title2: 'Développement Backend',
       project: 'Back Office Guichet Unique, TotalEnergies',
       projectText:
@@ -120,7 +120,7 @@ export const EXPERIENCES: Experience[] = [
       period: 'July 2025 – October 2025',
       duration: '4 months',
       live: '',
-      title1: 'Internship – ',
+      title1: 'Internship ',
       title2: 'Backend Development',
       project: 'Guichet Unique Back Office, TotalEnergies',
       projectText:

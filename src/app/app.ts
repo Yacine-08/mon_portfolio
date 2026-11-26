@@ -4,7 +4,7 @@ import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { ExperiencesComponent } from './components/experiences/experiences.component';
-import { ParcoursComponent } from './components/Parcours/parcours.component';
+import { ParcoursComponent } from './components/parcours/parcours.component';
 
 @Component({
   selector: 'app-root',

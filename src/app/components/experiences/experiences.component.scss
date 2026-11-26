@@ -24,6 +24,7 @@ em { font-style: italic; color: var(--v); }
   max-width: 1120px;
   margin: 0 auto;
   padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 2.5rem);
+  padding-top: 2rem;
 }
 
 .pill {
@@ -145,16 +146,7 @@ h2 {
   letter-spacing: -0.02em;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
 
-  &::after {
-    content: '';
-    position: absolute;
-    right: 9px;
-    top: 9px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--v);
-  }
+  img { display: block; width: 35px; height: 45px; object-fit: contain; }
 }
 .past .logo { background: var(--soft); box-shadow: none; }
 

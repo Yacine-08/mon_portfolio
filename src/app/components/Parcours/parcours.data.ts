@@ -19,10 +19,10 @@ export interface Medal {
 export const TEXT = {
   fr: {
     badge: 'Parcours',
-    title1: 'Se former, ',
-    title2: 'se mesurer.',
-    intro:
-      'Des bancs de l’école aux podiums des hackathons : la formation d’ingénieure et les distinctions qui la prolongent.',
+    // title1: 'Se former, ',
+    // title2: 'se mesurer.',
+    // intro:
+    //   'Des bancs de l’école aux podiums des hackathons : la formation d’ingénieure et les distinctions qui la prolongent.',
     education: 'Formation',
     awards: 'Distinctions',
     ept: {
