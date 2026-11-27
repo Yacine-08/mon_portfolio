@@ -86,13 +86,13 @@ export const MEDALS: Medal[] = [
     clasp: '#4B2FB0',
     ink: '#ffffff',
     fr: {
-      title: 'Finaliste SkyTech Days Hackathon',
+      title: 'Finaliste SkyTech Days Hackathon - AIBD SA',
       text: 'Projet Touki',
       tag: 'Touki',
       sup: '',
     },
     en: {
-      title: 'Finalist SkyTech Days Hackathon',
+      title: 'Finalist SkyTech Days Hackathon - AIBD SA',
       text: 'Touki project',
       tag: 'Touki',
       sup: '',

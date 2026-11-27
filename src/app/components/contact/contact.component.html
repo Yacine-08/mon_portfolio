@@ -1,0 +1,50 @@
+<section id="contact" [attr.aria-label]="t().section">
+  <footer>
+    <div class="ft">
+      <div>
+        <div class="brand">
+          <span class="mark">YM</span>
+          <div><b>Yacine MBAYE</b><small>Data · Cloud</small></div>
+        </div>
+        <p class="tag">{{ t().tagline }}</p>
+      </div>
+
+      <div>
+        <h3>{{ t().quick }}</h3>
+        <ul class="links">
+          @for (l of links; track l.id) {
+            <li><a [href]="'#' + l.id">{{ i18n.t().nav[l.i] }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3>{{ t().info }}</h3>
+        <ul class="info">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7.5 8 6 8-6" /></svg>
+            <a [href]="'mailto:' + email">{{ email }}</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.6" /></svg>
+            <span>{{ t().location }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>{{ t().social }}</h3>
+        <div class="soc">
+          <a [href]="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.5 2.3-2.5s2.2.9 2.2 2.5v3" /></svg>
+          </a>
+          <a [href]="mailto()" [attr.aria-label]="t().mailLabel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7.5 8 6 8-6" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy">© {{ year }} Yacine MBAYE. {{ t().rights }}</div>
+  </footer>
+</section>

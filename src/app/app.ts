@@ -5,11 +5,12 @@ import { AboutComponent } from './components/about/about.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { ExperiencesComponent } from './components/experiences/experiences.component';
 import { ParcoursComponent } from './components/parcours/parcours.component';
+import { ContactComponent } from './components/contact/contact.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NavbarComponent, HeroComponent, AboutComponent, ProjectsComponent, ExperiencesComponent, ParcoursComponent],
+  imports: [NavbarComponent, HeroComponent, AboutComponent, ProjectsComponent, ExperiencesComponent, ParcoursComponent,  ContactComponent,],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
