@@ -72,6 +72,7 @@ h3 { margin: 0 0 1rem; font-size: 1rem; font-weight: 600; color: #fff; }
 
 .soc {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.8rem;
 
   a {
