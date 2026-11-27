@@ -6,7 +6,7 @@ const DICT = {
   fr: {
     nav: ['Accueil', 'À propos', 'Projets', 'Expériences', 'Parcours', 'Contact'],
     hero: {
-      role: 'DATA ENGINEERING & CLOUD',
+      role: 'DATA ENGINEERING, CLOUD & IA',
       title1: 'De la donnée brute',
       title2: 'à des solutions concrètes',
       text: 'Je conçois des pipelines et des architectures Cloud pour transformer les données en ressources fiables, prêtes à être analysées et exploitées.',
@@ -25,7 +25,7 @@ const DICT = {
   en: {
     nav: ['Home', 'About', 'Projects', 'Experience', 'Journey', 'Contact'],
     hero: {
-      role: 'DATA ENGINEERING & CLOUD',
+      role: 'DATA ENGINEERING, CLOUD & AI',
       title1: 'From raw data',
       title2: 'to concrete solutions',
       text: 'I design pipelines and Cloud architectures that turn data into reliable resources, ready to be analysed and put to use.',
